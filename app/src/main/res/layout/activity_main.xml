@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <!-- Пояснение: статический фрагмент -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Статический фрагмент (тег fragment)"
+        android:textStyle="bold"
+        android:layout_marginTop="8dp"/>
+
+    <!-- Статический фрагмент -->
+    <fragment
+        android:id="@+id/static_fragment"
+        android:name="com.example.practice22.FirstFragment"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp"/>
+
+    <!-- Пояснение: FragmentContainerView со статическим фрагментом -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="FragmentContainerView (статически)"
+        android:textStyle="bold"
+        android:layout_marginTop="16dp"/>
+
+    <!-- FragmentContainerView со статически загруженным фрагментом -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/container_static"
+        android:name="com.example.practice22.SecondFragment"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp"/>
+
+    <!-- Пояснение: контейнер для динамической замены -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Динамический контейнер (навигация)"
+        android:textStyle="bold"
+        android:layout_marginTop="16dp"/>
+
+    <!-- Динамический контейнер (фрагменты будем менять программно) -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/container_dynamic"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp"/>
+
+    <!-- Кнопки для навигации -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="16dp"
+        android:gravity="center">
+
+        <Button
+            android:id="@+id/btn_first"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1"
+            android:text="фрагмент 1" />
+
+        <Button
+            android:id="@+id/btn_second"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1"
+            android:text="фрагмент 2" />
+
+        <Button
+            android:id="@+id/btn_third"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:text="фрагмент 3" />
+    </LinearLayout>
+
+</LinearLayout>
